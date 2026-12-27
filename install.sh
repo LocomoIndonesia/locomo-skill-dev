@@ -110,13 +110,17 @@ for anchor_file in \
 done
 
 # Mirror to Windows if running in WSL2 and matching user home exists
-if [ "$IS_WSL" -eq 1 ]; then
+if [ "$IS_WSL" -eq 1 ] && [ "${LOCOMO_SKIP_WIN_MIRROR:-0}" -ne 1 ]; then
   WIN_USER_HOME="/mnt/c/Users/${USER:-$(id -un)}"
-  if [ -d "$WIN_USER_HOME" ] && [ "$DRY_RUN" -eq 0 ]; then
-    WIN_MIRROR="$WIN_USER_HOME/.locomo.agent/skills/$SKILL_NAME"
-    mkdir -p "$WIN_MIRROR"
-    cp -a "$SKILL_DEST/." "$WIN_MIRROR/"
-    echo "  [MIRROR] Synced Windows Mirror: $WIN_MIRROR"
+  if [ -d "$WIN_USER_HOME" ]; then
+    WIN_MIRROR="$WIN_USER_HOME/.locomo.agent/skills/library/$SKILL_NAME"
+    if [ "$DRY_RUN" -eq 1 ]; then
+      echo "  [DRY-RUN] Mirror -> $WIN_MIRROR"
+    else
+      mkdir -p "$WIN_MIRROR"
+      cp -a "$SKILL_DEST/." "$WIN_MIRROR/"
+      echo "  [MIRROR] Synced Windows Mirror: $WIN_MIRROR"
+    fi
   fi
 fi
 
