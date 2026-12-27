@@ -1,0 +1,25 @@
+{
+  "project_name": "My Project",
+  "version": "1.0.0",
+  "description": "Project identity and guardrails (Trinity 1)",
+  "tech_stack": {
+    "language": "",
+    "framework": "",
+    "database": "",
+    "frontend": ""
+  },
+  "guardrails": [
+    {
+      "rule_id": "GR-001",
+      "scope": "security",
+      "statement": "Never commit or print plaintext credentials, API keys, or production .env files.",
+      "severity": "CRITICAL"
+    },
+    {
+      "rule_id": "GR-002",
+      "scope": "architecture",
+      "statement": "Keep business logic inside Service Layer; keep controllers/routes thin.",
+      "severity": "HIGH"
+    }
+  ]
+}
