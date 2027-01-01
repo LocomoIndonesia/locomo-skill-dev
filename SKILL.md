@@ -24,8 +24,8 @@ High-Density Semantic Register (HDSR) workflow skill implementing official `loco
 
 ## The Iron Law
 ```
-1. BOOT FIRST: Read `.locomo` -> probe `http://127.0.0.1:8000/memory/cortex?project_code={code}` -> fallback `[DRIVERLESS MODE]` read `~/.locomo.agent/docs/{code}/` (or workspace `.docs/.locomo/` if sandboxed).
-2. RELATIONAL FIRST & SKINNY CONTROLLER: Design DB schema/FKs before app logic; keep business logic inside Service Layer.
+1. BOOT FIRST: Read `.locomo` (`project_code`, optional `project_role`/`parent_project_code`/`workspace_root`/`context_boundary`) -> probe `http://127.0.0.1:8000/memory/cortex?project_code={code}` (Full OS SSoT=`os_projects`, `id.json` optional offline cache) -> fallback `[DRIVERLESS MODE]` read `~/.locomo.agent/docs/{code}/` (`id.json`, `cortex.json`, `changelog.md`, `error-traces.log`) or `.docs/.locomo/`.
+2. RELATIONAL FIRST, ZERO-BLEED & SKINNY CONTROLLER: Design DB schema/FKs before app logic; keep business logic inside Service Layer; isolate multi-workspace subprojects (`cross_project_read/write: false` default).
 3. CIRCUIT BREAKER: Stop after 3 consecutive repair failures -> mark `DEGRADED`/`BLOCKED` -> emit `[ESCALATION_GATE]`.
 4. ZERO SECRET LEAKAGE & EVIDENCE GATE: Never expose `.env`/API keys/FTPS creds; never claim PASS without running verification after final edit.
 ```
