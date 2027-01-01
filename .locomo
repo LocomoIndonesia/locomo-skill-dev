@@ -1,0 +1,10 @@
+{
+  "project_code": "locomo-skill-dev",
+  "project_name": "Locomo Skill-Dev (Portable Driverless Mode)",
+  "wsl_path": "/home/dev360_03/locomo-factory/locomo-skill-dev",
+  "windows_path": "\\\\wsl.localhost\\Ubuntu\\home\\dev360_03\\locomo-factory\\locomo-skill-dev",
+  "gateway_url": "http://127.0.0.1:8000",
+  "os_version": "12.5.0",
+  "bootstrap_version": "12.5.0",
+  "template_hash": "6a3c9f29c915"
+}
