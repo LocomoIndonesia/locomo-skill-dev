@@ -1,9 +1,16 @@
 {
   "project_code": "my-project",
   "project_name": "My Project",
+  "project_role": "standalone",
+  "parent_project_code": null,
+  "workspace_root": null,
   "wsl_path": "/home/<user>/projects/my-project",
   "windows_path": "\\\\wsl.localhost\\Ubuntu\\home\\<user>\\projects\\my-project",
   "gateway_url": "http://127.0.0.1:8000",
+  "context_boundary": {
+    "cross_project_read": false,
+    "cross_project_write": false
+  },
   "mode": "portable",
   "brain_path": "~/.locomo.agent/docs/my-project",
   "sandbox_fallback": ".docs/.locomo"

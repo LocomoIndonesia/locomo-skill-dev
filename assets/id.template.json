@@ -1,7 +1,11 @@
 {
+  "project_code": "my-project",
   "project_name": "My Project",
+  "project_role": "standalone",
+  "parent_project_code": null,
+  "workspace_root": null,
   "version": "1.0.0",
-  "description": "Project identity and guardrails (Trinity 1)",
+  "description": "Project identity, hierarchy & guardrails (Driverless Trinity 1; optional offline cache in Full OS where os_projects is SSoT)",
   "tech_stack": {
     "language": "",
     "framework": "",

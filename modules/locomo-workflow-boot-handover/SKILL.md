@@ -23,7 +23,9 @@ Always update `cortex.json` and append `changelog.md` before handover.
 ```
 
 ## Steps
-1. Resolve `project_code` from `.locomo`.
-2. Sync `id.json`, `cortex.json`, latest `changelog.md`, and `error-traces.log`.
-3. Emit concise Boot Report `[OS_MODE: COGNITIVE v12.5]`.
+1. Resolve `project_code`, `project_role` (`standalone` | `workspace` | `subproject`), `parent_project_code`, `workspace_root`, and `context_boundary` from `.locomo` (keep `cross_project_read/write: false` unless explicitly granted).
+2. Sync state:
+   - **Full OS (`:8000` ONLINE):** `POST /project/ensure` (`os_projects` is identity SSoT; local `id.json` is optional offline cache).
+   - **Driverless Mode (OFFLINE):** sync `id.json`, `cortex.json`, latest `changelog.md`, and `error-traces.log`.
+3. Emit concise Boot Report `[OS_MODE: COGNITIVE v12.5]` including `Role/Parent` when part of a multi-project workspace.
 4. Before finishing, update `cortex.json` (`current_phase`, `active_tasks`, `last_agent`) and append 1 verified line to `changelog.md`.
