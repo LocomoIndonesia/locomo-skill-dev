@@ -12,7 +12,7 @@ High-Density Semantic Register (HDSR) workflow skill implementing official `loco
 
 ## When to Use
 - Starting a new chat session or switching AI coding agents (Cursor, Claude Code, Antigravity, Codex, OpenCode) to prevent amnesia and semantic drift
-- Scaffolding `.locomo`, thin-index `AGENTS.md`, and Trinity Memory (`id.json`, `cortex.json`, `fplans/`) without Docker
+- Scaffolding `.locomo`, thin-index `AGENTS.md`, and Trinity Memory (`id.json`, `cortex.json`, `.docs/fplans/` or `~/.locomo.agent/docs/{code}/fplans/`) without Docker
 - Designing features, fixing bugs with TDD, removing AI slop, or enforcing Task-Value Gating (`VIBE` / `FACTORY` / `ARCHITECTURAL`)
 - Deploying safely to Shared Hosting (cPanel/FTPS), VPS/Docker, or PaaS/Edge
 - Routing to curated official external skill libraries (`pstack`, `obra/superpowers`, `addyosmani`, `vercel`, `laravel`, `supabase`, `trailofbits`)
@@ -28,11 +28,13 @@ High-Density Semantic Register (HDSR) workflow skill implementing official `loco
 2. RELATIONAL FIRST, ZERO-BLEED & SKINNY CONTROLLER: Design DB schema/FKs before app logic; keep business logic inside Service Layer; isolate multi-workspace subprojects (`cross_project_read/write: false` default).
 3. CIRCUIT BREAKER: Stop after 3 consecutive repair failures -> mark `DEGRADED`/`BLOCKED` -> emit `[ESCALATION_GATE]`.
 4. ZERO SECRET LEAKAGE & EVIDENCE GATE: Never expose `.env`/API keys/FTPS creds; never claim PASS without running verification after final edit.
+5. DOT-FOLDER WORKSPACE CONTRACT: Keep all agent-owned workspace artifacts inside dot-prefixed paths (`.locomo`, `.agents/`, `.docs/`, `.db-migrations/`, `.reports/`, `.scratch/`, `.locomo-cache/`). Never invent ad-hoc root folders (`notes/`, `tmp_scripts/`, `ai_docs/`, `fplans/`).
+6. FULL OS L0-L4 & ZERO-SQL ROUTER: On `locomo.agent` Full OS, respect the 5 fixed layers (`L0` User Space/Harness, `L1` Edge/Egress Proxy, `L2` Kernel Core, `L3` Internal OS Services, `L4` Resource & Drivers). Never add new layers inside `L2`, keep `domains/*/router.py` at `0 cur.execute`, and separate DEV (`:8100`) vs LIVE (`:8000`) tokens.
 ```
 
 ## Operational Workflow (4 Macro-Phases + Task-Value Gating)
 1. **Task-Value Gating:** Classify every task as `VIBE` (trivial single-file edit), `FACTORY` (multi-file feature/fix, 4 phases), or `ARCHITECTURAL` (DB/auth/deploy, requires `FPLAN-*.md` + `[START_APPROVAL]`).
-2. **THINK:** Clarify ambiguities (max 3–5 questions), list >=3 edge cases, write/update `fplans/FPLAN-*.md`.
+2. **THINK:** Clarify ambiguities (max 3–5 questions), list >=3 edge cases, write/update `FPLAN-*.md` inside `~/.locomo.agent/docs/{code}/fplans/` or `.docs/fplans/`.
 3. **SYNC:** Lock DB schema, API contracts, and UI structure before writing app logic.
 4. **ACT:** Small atomic edits, TDD for core logic/bugs, Tiered Execution (Docker -> WSL2 -> Host), and anti-slop cleanup.
 5. **REFLECT:** Update `cortex.json`, `changelog.md`, and `error-traces.log` (or `POST /memory/*` + `POST /skills/{slug}/rate` with `X-Agent-Name` if Gateway `:8000` is active).

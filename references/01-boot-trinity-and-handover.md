@@ -25,7 +25,7 @@ One `locomo.agent` instance manages multiple workspaces and multiple projects pe
 - **Zero-Bleed Rule:** Membership, memory queries, and file locks stay scoped to each `project_code` unless explicitly authorized by `context_boundary` / Policy Kernel.
 
 ## 3. 3-Tier Brain Resolution
-1. **Gateway API (Full OS):** `POST http://127.0.0.1:8000/project/ensure` (or `GET /memory/cortex?project_code={code}`)
+1. **Gateway API (Full OS):** `POST http://127.0.0.1:8000/project/ensure` (or `GET /memory/cortex?project_code={code}`). Running `locomo ensure` auto-syncs `.locomo`/`AGENTS.md` versions and triggers host-side Graphify scan + `.docs/**/*.md` DocSection sync. Keep DEV (`:8100`) and LIVE (`:8000`) tokens strictly separated.
 2. **Global Home (Driverless):** `~/.locomo.agent/docs/{code}/`
 3. **Sandbox Fallback:** `.docs/.locomo/` inside the workspace when out-of-workspace FS access is blocked.
 
@@ -34,7 +34,7 @@ One `locomo.agent` instance manages multiple workspaces and multiple projects pe
   - **Driverless Mode:** Required/recommended per-project SSoT under `~/.locomo.agent/docs/{code}/id.json` (or `.docs/.locomo/id.json`).
   - **Full OS v12.5 (`:8000` ONLINE):** Optional offline cache; PostgreSQL `os_projects` is the canonical SSoT (`identity_source: "os_projects"`).
 - **`cortex.json` (Trinity 2):** `version: "12.5"`, `current_phase` (`TRIAGE|THINK|SYNC|ACT|REFLECT`), `active_tasks`, `status`, `last_agent`, `last_updated`.
-- **`fplans/FPLAN-*.md` (Trinity 3):** Stepwise implementation plan created before `ACT` on `FACTORY`/`ARCHITECTURAL` tasks.
+- **`FPLAN-*.md` (Trinity 3):** Stepwise implementation plan created before `ACT` on `FACTORY`/`ARCHITECTURAL` tasks. Always place under `~/.locomo.agent/docs/{code}/fplans/` (brain home) or `.docs/fplans/` (workspace) — never create a non-dot root `fplans/` folder.
 - **`changelog.md`:** Append-only progress, API/DB contract deltas, and `next_step`.
 - **`error-traces.log`:** Root-cause log preventing repeated mistakes across sessions.
 

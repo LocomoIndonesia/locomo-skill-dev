@@ -176,7 +176,8 @@ function Inject-LocomoAnchor {
         $start
         "## Locomo.Skill-Dev Global Anchor (v12.5)"
         '- Always follow skill `locomo-skill-dev` when a workspace contains `.locomo`.'
-        '- Boot order: Gateway `http://127.0.0.1:8000/memory/cortex?project_code=<code>` -> fallback `~/.locomo.agent/docs/<code>/` -> sandbox fallback `.docs/.locomo/`.'
+        '- Boot order: Gateway `http://127.0.0.1:8000/memory/cortex?project_code=<code>` (DEV `:8100`, separate tokens) -> fallback `~/.locomo.agent/docs/<code>/` -> sandbox fallback `.docs/.locomo/`.'
+        '- Workspace contract: dot-prefixed folders only (`.locomo`, `.agents/`, `.docs/`, `.db-migrations/`, `.reports/`, `.scratch/`, `.locomo-cache/`).'
         '- On-demand commands (offline-first): `locomo help`, `locomo docs [topic]`, `locomo skills [query]`, `locomo bootcheck`.'
         $end
     ) -join "`n"

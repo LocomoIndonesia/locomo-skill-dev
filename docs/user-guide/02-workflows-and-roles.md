@@ -6,7 +6,7 @@
 3. **`ARCHITECTURAL` (Kritis):** Skema DB besar, auth/security, migrasi core, atau deploy produksi → 4 Makro-Fase + wajib `FPLAN-*.md` + `[START_APPROVAL]`.
 
 ## 4 Makro-Fase
-- **THINK:** Klarifikasi ambiguitas (maks 3–5 pertanyaan), sebutkan >=3 edge case, tulis `fplans/FPLAN-*.md`.
+- **THINK:** Klarifikasi ambiguitas (maks 3–5 pertanyaan), sebutkan >=3 edge case, tulis `FPLAN-*.md` di `~/.locomo.agent/docs/{code}/fplans/` atau `.docs/fplans/`.
 - **SYNC:** Kunci kontrak DB, API, dan UI sebelum menulis logika.
 - **ACT:** Perubahan atomik kecil, TDD untuk logika inti/bug, *Tiered Execution* (Docker → WSL2 → Host), audit anti-slop.
 - **REFLECT:** Jalankan verifikasi setelah edit terakhir, lalu update `cortex.json`, `changelog.md`, dan `error-traces.log`.
